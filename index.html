@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Menginstruksikan browser bahwa website ini mendukung light & dark mode -->
     <meta name="color-scheme" content="light dark">
     <title>Toko Rafania - Executive Retail & BRILink Pasaman</title>
     
@@ -44,6 +43,10 @@
             --text-sub: #574337;
             --form-bg: rgba(255, 253, 248, 0.9);
             
+            /* Gradients */
+            --logo-gradient: linear-gradient(135deg, #26160C 0%, #B45309 100%);
+            --hero-span-gradient: linear-gradient(135deg, #B45309 0%, #D97706 50%, #78350F 100%);
+
             --radius-xl: 28px;
             --radius-lg: 20px;
             --radius-md: 14px;
@@ -52,7 +55,7 @@
         }
 
         /* ==========================================
-           2. DARK MODE OVERRIDE (AUTO-DETECT SYSTEM)
+           2. DARK MODE OVERRIDE (HIGH CONTRAST)
            ========================================== */
         @media (prefers-color-scheme: dark) {
             :root {
@@ -75,6 +78,10 @@
                 --glass-border: rgba(245, 158, 11, 0.25);
                 --form-bg: rgba(26, 15, 10, 0.85);
                 
+                /* Dark Mode High-Contrast Gradients */
+                --logo-gradient: linear-gradient(135deg, #FFFFFF 0%, #F59E0B 100%);
+                --hero-span-gradient: linear-gradient(135deg, #F59E0B 0%, #FDE68A 100%);
+
                 --shadow-luxury: 0 20px 50px -15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.03) inset;
                 --shadow-hover: 0 30px 60px -12px rgba(245, 158, 11, 0.3);
             }
@@ -149,8 +156,9 @@
             box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35);
         }
 
+        /* BRAND LOGO TEXT (KONTRAST TINGGI DI DARK MODE) */
         .brand-logo span {
-            background: linear-gradient(135deg, var(--primary-espresso) 0%, var(--bronze-gold) 100%);
+            background: var(--logo-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -226,8 +234,9 @@
             margin-bottom: 1.2rem;
         }
 
+        /* HERO SPAN TEXT (SATU TEMPAT PRAKTIS - LEBIH TERANG DI DARK MODE) */
         .hero-title span {
-            background: linear-gradient(135deg, var(--bronze-gold) 0%, #F59E0B 50%, #78350F 100%);
+            background: var(--hero-span-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
