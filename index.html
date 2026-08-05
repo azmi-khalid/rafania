@@ -3,90 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toko Rafania - Pusat ATK, Listrik, Elektronik & Agen BRILink Pasaman</title>
-    <meta name="description" content="Toko Rafania Simpang Tiga Andilan - Layanan Agen BRILink, ATK, Listrik, Elektronik, Pulsa & Peralatan Olahraga Terlengkap di Duo Koto, Pasaman.">
+    <title>Toko Rafania - Executive Retail & BRILink Pasaman</title>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         /* ==========================================
-           1. CSS VARIABLES & DYNAMIC BACKGROUND
+           1. EXECUTIVE BRONZE & LUXURY DESIGN SYSTEM
            ========================================== */
         :root {
-            --primary: #0F172A;        /* Deep Slate Navy */
-            --primary-accent: #2563EB; /* Vibrant Blue */
-            --secondary-accent: #059669;/* BRILink Emerald Green */
-            --bri-blue: #00529C;       /* Soft BRI Blue Identity */
-            --bri-blue-hover: #003B73;
-            --wa-green: #22C55E;        /* WhatsApp Green */
+            --primary-espresso: #1A0F0A;
+            --bronze-dark: #2A1810;
+            --bronze-gold: #D97706;
+            --gold-accent: #F59E0B;
+            --warm-cream: #FFFBEB;
+            --wa-green: #22C55E;
             --wa-hover: #16A34A;
-            --bg-base: #F1F5F9;        /* Modern Slate Soft Light */
-            --card-bg: rgba(255, 255, 255, 0.85); /* Glassmorphic Base */
-            --text-dark: #0F172A;
-            --text-muted: #475569;
-            --border-color: rgba(226, 232, 240, 0.8);
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
-            --shadow-lg: 0 20px 30px -10px rgba(15, 23, 42, 0.08), 0 10px 15px -5px rgba(15, 23, 42, 0.04);
-            --shadow-glow: 0 12px 35px rgba(37, 99, 235, 0.25);
+            --bri-blue: #00529C;
+            
+            /* Glassmorphism Theme (Warm Luxury) */
+            --glass-bg: rgba(255, 253, 248, 0.75);
+            --glass-solid: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(217, 119, 6, 0.18);
+            --text-main: #26160C;
+            --text-sub: #574337;
+            
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-luxury: 0 20px 50px -15px rgba(42, 24, 16, 0.12), 0 0 20px rgba(255, 255, 255, 0.8) inset;
+            --shadow-hover: 0 30px 60px -12px rgba(180, 83, 9, 0.25);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
             scroll-behavior: smooth;
         }
 
+        /* DEEP LUXURY BROWN & GOLD MESH GRADIENT BACKGROUND */
         body {
-            background-color: var(--bg-base);
+            background-color: #120905;
             background-image: 
-                radial-gradient(at 10% 10%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
-                radial-gradient(at 90% 20%, rgba(5, 150, 105, 0.08) 0px, transparent 50%),
-                radial-gradient(at 50% 60%, rgba(168, 85, 247, 0.05) 0px, transparent 50%),
-                radial-gradient(at 80% 90%, rgba(37, 99, 235, 0.06) 0px, transparent 50%),
-                linear-gradient(to right, rgba(226, 232, 240, 0.4) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-            color: var(--text-dark);
-            line-height: 1.6;
+                radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.22) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(120, 53, 15, 0.3) 0px, transparent 50%),
+                radial-gradient(at 50% 35%, rgba(245, 158, 11, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 80%, rgba(69, 26, 3, 0.25) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(180, 83, 9, 0.2) 0px, transparent 50%),
+                linear-gradient(180deg, #FAF7F2 0%, #F5EFE6 50%, #EFE5D8 100%);
+            background-attachment: fixed;
+            background-size: 100% 100%;
+            color: var(--text-main);
+            line-height: 1.5;
             overflow-x: hidden;
-            position: relative;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        a { text-decoration: none; color: inherit; }
 
         /* ==========================================
-           2. HEADER & NAVIGATION (GRADIENT LOGO)
+           2. HEADER (FLOATING GLASS NAVBAR)
            ========================================== */
         header {
             position: fixed;
-            top: 0;
+            top: 16px;
             left: 0;
-            width: 100%;
+            right: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-            transition: all 0.3s ease;
+            padding: 0 1.5rem;
         }
 
         .navbar {
-            max-width: 1280px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 1rem 1.5rem;
+            background: rgba(255, 253, 248, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 0.75rem 1.6rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 10px 30px rgba(42, 24, 16, 0.06);
         }
 
         .brand-logo {
@@ -94,761 +97,465 @@
             align-items: center;
             gap: 12px;
             font-weight: 800;
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             letter-spacing: -0.5px;
         }
 
-        /* GRADATION TEXT FOR BRAND LOGO */
-        .brand-logo span {
-            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 50%, #059669 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 800;
-        }
-
         .brand-icon {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #78350F, #D97706);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35);
+        }
+
+        .brand-logo span {
+            background: linear-gradient(135deg, #26160C 0%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
-            align-items: center;
+            gap: 2.2rem;
             list-style: none;
         }
 
         .nav-links a {
             font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text-muted);
+            font-size: 0.9rem;
+            color: var(--text-sub);
             transition: color 0.2s ease;
         }
 
-        .nav-links a:hover {
-            color: var(--primary-accent);
-        }
+        .nav-links a:hover { color: #B45309; }
 
-        .btn-header-wa {
-            background-color: var(--wa-green);
+        .btn-wa-main {
+            background: linear-gradient(135deg, #22C55E, #15803D);
             color: white !important;
-            padding: 0.6rem 1.2rem;
+            padding: 0.65rem 1.4rem;
             border-radius: 50px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             font-weight: 700 !important;
-            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
-            transition: all 0.3s ease !important;
+            font-size: 0.88rem;
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.28);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .btn-header-wa:hover {
-            background-color: var(--wa-hover);
+        .btn-wa-main:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+            box-shadow: 0 12px 25px rgba(34, 197, 94, 0.38);
         }
 
         /* ==========================================
            3. HERO SECTION
            ========================================== */
         .hero {
-            padding: 150px 1.5rem 90px;
-            max-width: 1280px;
+            padding: 150px 1.5rem 60px;
+            max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 3rem;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
             align-items: center;
-            position: relative;
         }
 
-        .hero-badge {
+        .badge-luxury {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 6px 16px;
-            background: rgba(37, 99, 235, 0.1);
-            border: 1px solid rgba(37, 99, 235, 0.25);
-            border-radius: 30px;
-            color: var(--primary-accent);
-            font-size: 0.85rem;
+            background: rgba(217, 119, 6, 0.1);
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            border-radius: 50px;
+            color: #B45309;
+            font-size: 0.82rem;
             font-weight: 700;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(8px);
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(10px);
         }
 
         .hero-title {
-            font-size: 3.3rem;
+            font-size: 3.2rem;
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -1.5px;
-            color: var(--primary);
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+            color: var(--primary-espresso);
             margin-bottom: 1.2rem;
         }
 
         .hero-title span {
-            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            background: linear-gradient(135deg, #B45309 0%, #D97706 50%, #78350F 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-sub);
             margin-bottom: 2rem;
-            max-width: 580px;
+            max-width: 500px;
+            font-weight: 500;
         }
 
-        .hero-cta-group {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-accent), #1D4ED8);
-            color: white;
-            padding: 0.95rem 2rem;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: var(--shadow-glow);
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.35);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--primary);
-            padding: 0.95rem 2rem;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary-accent);
-            color: var(--primary-accent);
-            transform: translateY(-3px);
-        }
-
-        .hero-main-card {
-            background: rgba(255, 255, 255, 0.75);
+        .hero-card {
+            background: var(--glass-solid);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-radius: var(--radius-lg);
-            padding: 2.5rem;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            position: relative;
-            z-index: 2;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.2rem;
+            box-shadow: var(--shadow-luxury);
         }
 
-        .feature-pill {
+        .quick-badge-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .badge-item {
             display: flex;
             align-items: center;
             gap: 1rem;
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.6);
+            padding: 0.9rem 1.1rem;
+            background: rgba(255, 253, 248, 0.7);
+            border: 1px solid rgba(217, 119, 6, 0.15);
             border-radius: var(--radius-md);
-            margin-bottom: 1rem;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            transition: transform 0.2s ease;
+            transition: all 0.25s ease;
         }
 
-        .feature-pill:hover {
+        .badge-item:hover {
+            background: white;
             transform: translateX(6px);
-            background: rgba(255, 255, 255, 0.9);
+            border-color: #D97706;
         }
 
-        .feature-icon-wrapper {
-            width: 46px;
-            height: 46px;
+        .icon-box-small {
+            width: 42px;
+            height: 42px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            font-weight: 800;
+            font-size: 1rem;
         }
 
         /* ==========================================
-           4. SERVICES & PRODUCTS GRID
+           4. CATALOG GRID (LUXURY GLASS CARDS)
            ========================================== */
         .section {
-            padding: 90px 1.5rem;
-            max-width: 1280px;
+            padding: 60px 1.5rem;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
         .section-header {
             text-align: center;
-            max-width: 650px;
-            margin: 0 auto 4rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
         }
 
-        .section-subtitle {
-            color: var(--primary-accent);
-            font-size: 0.9rem;
+        .section-tag {
+            color: #B45309;
+            font-size: 0.8rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
             display: block;
         }
 
         .section-title {
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             font-weight: 800;
-            letter-spacing: -0.8px;
-            color: var(--primary);
+            letter-spacing: -1px;
+            color: var(--primary-espresso);
         }
 
-        .services-grid {
+        .grid-catalog {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.8rem;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
         }
 
-        .service-card {
-            background: rgba(255, 255, 255, 0.75);
+        .card-item {
+            background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-radius: var(--radius-lg);
-            padding: 2.2rem;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-luxury);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
-            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: transparent;
-            transition: background 0.3s ease;
-        }
-
-        .service-card:hover {
+        .card-item:hover {
             transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
+            box-shadow: var(--shadow-hover);
             background: rgba(255, 255, 255, 0.95);
-            border-color: rgba(37, 99, 235, 0.3);
+            border-color: rgba(217, 119, 6, 0.4);
         }
 
-        .service-card:hover::before {
-            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
         }
 
-        .service-badge {
-            align-self: flex-start;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .service-icon-box {
-            width: 56px;
-            height: 56px;
+        .card-icon {
+            width: 52px;
+            height: 52px;
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.2rem;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
+            font-weight: 800;
+            font-size: 1.2rem;
         }
 
-        .service-card h3 {
-            font-size: 1.35rem;
+        .card-category {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-item h3 {
+            font-size: 1.3rem;
             font-weight: 700;
-            margin-bottom: 0.8rem;
-            color: var(--primary);
-            transition: color 0.3s ease;
+            margin-bottom: 0.6rem;
+            color: var(--primary-espresso);
         }
 
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            transition: color 0.3s ease;
+        .card-item p {
+            color: var(--text-sub);
+            font-size: 0.92rem;
+            margin-bottom: 1.4rem;
         }
 
-        .service-tags {
+        .tag-group {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 1.8rem;
+            margin-bottom: 1.5rem;
         }
 
-        .tag {
-            background: rgba(241, 245, 249, 0.8);
-            border: 1px solid var(--border-color);
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            color: var(--text-dark);
+        .tag-pill {
+            background: rgba(255, 253, 248, 0.9);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
             font-weight: 600;
-            transition: all 0.3s ease;
+            color: var(--text-main);
         }
 
-        .service-action {
-            margin-top: auto;
-            padding-top: 1rem;
-            border-top: 1px dashed var(--border-color);
-            transition: border-color 0.3s ease;
-        }
-
-        .btn-wa-card {
+        .btn-card-action {
             width: 100%;
             background: rgba(34, 197, 94, 0.1);
-            color: var(--wa-green);
+            color: #15803D;
             border: 1px solid rgba(34, 197, 94, 0.25);
-            padding: 0.75rem 1rem;
-            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
         }
 
-        .btn-wa-card:hover {
+        .btn-card-action:hover {
             background: var(--wa-green);
             color: white;
             border-color: var(--wa-green);
         }
 
-        /* ==========================================
-           REFINED BRILINK CARD (SOFT BRI BLUE & CONTRAST HOVER)
-           ========================================== */
-        .card-brilink {
+        /* SPECIAL BRILINK CARD (SOFT BRI ELEGANCE) */
+        .card-brilink-special {
             background: linear-gradient(135deg, #00529C 0%, #003366 100%);
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.35s ease;
         }
 
-        .card-brilink h3 {
-            color: #FFFFFF;
-        }
-
-        .card-brilink p {
-            color: #E2E8F0;
-        }
-
-        .card-brilink .service-badge {
-            background: rgba(255, 255, 255, 0.2);
-            color: #6EE7B7;
-        }
-
-        .card-brilink .service-icon-box {
+        .card-brilink-special h3 { color: white; }
+        .card-brilink-special p { color: #E2E8F0; }
+        .card-brilink-special .tag-pill {
             background: rgba(255, 255, 255, 0.15);
-            color: #34D399;
-        }
-
-        .card-brilink .tag {
-            background: rgba(255, 255, 255, 0.12);
             border-color: rgba(255, 255, 255, 0.2);
-            color: #F8FAFC;
+            color: white;
         }
-
-        .card-brilink .service-action {
-            border-top-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .card-brilink .btn-wa-card {
+        .card-brilink-special .btn-card-action {
             background: rgba(255, 255, 255, 0.15);
-            color: #FFFFFF;
+            color: white;
             border-color: rgba(255, 255, 255, 0.3);
         }
 
-        /* HIGH CONTRAST ON MOUSE OVER / HOVER FOR BRILINK */
-        .card-brilink:hover {
-            background: #F0F9FF; /* Soft Ice Blue */
-            border-color: var(--bri-blue);
-            box-shadow: 0 20px 30px -10px rgba(0, 82, 156, 0.25);
+        .card-brilink-special:hover {
+            background: #FFFFFF;
         }
-
-        .card-brilink:hover h3 {
-            color: #003366; /* High Contrast Dark Blue Text */
+        .card-brilink-special:hover h3 { color: #003366; }
+        .card-brilink-special:hover p { color: #475569; }
+        .card-brilink-special:hover .tag-pill {
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+            color: #1E40AF;
         }
-
-        .card-brilink:hover p {
-            color: #334155; /* High Contrast Slate Gray Text */
-        }
-
-        .card-brilink:hover .service-badge {
-            background: rgba(0, 82, 156, 0.1);
-            color: #00529C;
-        }
-
-        .card-brilink:hover .service-icon-box {
-            background: #00529C;
-            color: #FFFFFF;
-        }
-
-        .card-brilink:hover .tag {
-            background: #E0F2FE;
-            border-color: #BAE6FD;
-            color: #0369A1;
-        }
-
-        .card-brilink:hover .service-action {
-            border-top-color: rgba(0, 82, 156, 0.2);
-        }
-
-        .card-brilink:hover .btn-wa-card {
+        .card-brilink-special:hover .btn-card-action {
             background: var(--wa-green);
             color: white;
             border-color: var(--wa-green);
         }
 
         /* ==========================================
-           5. QUICK ORDER GENERATOR
+           5. INTERACTIVE ORDER & LOCATION
            ========================================== */
-        .order-widget-section {
-            background: linear-gradient(135deg, rgba(239, 246, 255, 0.8) 0%, rgba(240, 253, 244, 0.8) 100%);
-            backdrop-filter: blur(20px);
-            border-radius: var(--radius-lg);
-            padding: 3.5rem 2rem;
-            border: 1px solid rgba(37, 99, 235, 0.2);
-            box-shadow: var(--shadow-sm);
-            margin-top: 2rem;
-        }
-
-        .widget-box {
+        .order-container {
+            background: var(--glass-solid);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow-luxury);
             max-width: 650px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 0.4rem;
-            color: var(--primary);
         }
 
         .form-control {
             width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            border-radius: var(--radius-md);
             font-size: 0.95rem;
-            transition: border 0.2s ease;
             outline: none;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 253, 248, 0.9);
+            margin-top: 0.4rem;
+            margin-bottom: 1.2rem;
+            transition: border 0.2s;
         }
 
         .form-control:focus {
-            border-color: var(--primary-accent);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            background: white;
+            border-color: #D97706;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
         }
 
-        /* ==========================================
-           6. SEKSI KEUNGGULAN TOKO
-           ========================================== */
-        .advantages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .advantage-item {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(16px);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
-        }
-
-        .advantage-item:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-accent);
-            background: rgba(255, 255, 255, 0.95);
-        }
-
-        .advantage-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary-accent);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.2rem;
-        }
-
-        /* ==========================================
-           7. LOCATION & STRATEGIC INFO
-           ========================================== */
-        .location-section {
+        .location-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 2rem;
             align-items: center;
         }
 
-        .location-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(16px);
-            border-radius: var(--radius-lg);
-            padding: 2.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: var(--shadow-sm);
+        .info-card {
+            background: var(--glass-solid);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.2rem;
+            box-shadow: var(--shadow-luxury);
         }
 
-        .info-item {
-            display: flex;
-            gap: 1.2rem;
-            margin-bottom: 1.8rem;
-        }
-
-        .info-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .info-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary-accent);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .map-wrapper {
-            background: rgba(226, 232, 240, 0.6);
+        .map-card {
+            background: rgba(255, 253, 248, 0.6);
             backdrop-filter: blur(10px);
-            border-radius: var(--radius-lg);
-            min-height: 380px;
-            overflow: hidden;
-            position: relative;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .map-placeholder {
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
             text-align: center;
-            padding: 2rem;
+            box-shadow: var(--shadow-luxury);
         }
 
         /* ==========================================
-           8. FOOTER & FLOATING WA
+           6. FOOTER & FLOATING WA
            ========================================== */
         footer {
-            background: var(--primary);
+            background: var(--primary-espresso);
             color: white;
-            padding: 60px 1.5rem 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            z-index: 10;
+            padding: 50px 1.5rem 25px;
+            margin-top: 4rem;
         }
 
-        .footer-content {
-            max-width: 1280px;
+        .footer-wrap {
+            max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand p {
-            color: #94A3B8;
-            margin-top: 1rem;
-            max-width: 400px;
-            font-size: 0.95rem;
-        }
-
-        .footer-bottom {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
-            color: #64748B;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Floating WA Button */
         .floating-wa {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 28px;
+            right: 28px;
             z-index: 999;
-            background-color: var(--wa-green);
+            background: linear-gradient(135deg, #22C55E, #15803D);
             color: white;
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.5);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            animation: pulse 2.5s infinite;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45);
+            transition: transform 0.3s ease;
         }
 
-        .floating-wa:hover {
-            transform: scale(1.1);
-            background-color: var(--wa-hover);
-        }
+        .floating-wa:hover { transform: scale(1.1); }
 
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
-            }
-            70% {
-                box-shadow: 0 0 0 18px rgba(34, 197, 94, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-            }
-        }
-
-        /* ==========================================
-           9. RESPONSIVE DESIGN (TABLET & MOBILE)
-           ========================================== */
+        /* RESPONSIVE */
         @media (max-width: 992px) {
-            .hero {
-                grid-template-columns: 1fr;
-                padding-top: 120px;
-                text-align: center;
-            }
-
-            .hero-badge {
-                margin: 0 auto 1.5rem;
-            }
-
-            .hero-subtitle {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-cta-group {
-                justify-content: center;
-            }
-
-            .location-section {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero-title {
-                font-size: 2.3rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .section {
-                padding: 60px 1.2rem;
-            }
-
-            .floating-wa {
-                bottom: 20px;
-                right: 20px;
-                width: 52px;
-                height: 52px;
-            }
+            .hero, .location-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-title { font-size: 2.4rem; }
+            .nav-links { display: none; }
+            .badge-luxury { margin: 0 auto 1.2rem; }
+            .hero-desc { margin-left: auto; margin-right: auto; }
         }
     </style>
 </head>
 <body>
 
     <!-- ==========================================
-         HEADER / NAVBAR (WITH GRADIENT TEXT BRAND)
+         FLOATING NAVBAR
          ========================================== -->
     <header>
         <nav class="navbar">
             <a href="#" class="brand-logo">
                 <div class="brand-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 </div>
                 <span>TOKO RAFANIA</span>
             </a>
 
             <ul class="nav-links">
-                <li><a href="#layanan">Layanan & Produk</a></li>
+                <li><a href="#katalog">Katalog Utama</a></li>
                 <li><a href="#pesan-cepat">Pesan Cepat</a></li>
-                <li><a href="#keunggulan">Keunggulan</a></li>
-                <li><a href="#lokasi">Lokasi Toko</a></li>
+                <li><a href="#lokasi">Lokasi & Jam Buka</a></li>
             </ul>
 
-            <a href="https://wa.me/6281266663066?text=Halo%20Toko%20Rafania,%20saya%20ingin%20bertanya%20informasi%20produk/layanan" target="_blank" class="btn-header-wa">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span>Chat WhatsApp</span>
+            <a href="https://wa.me/6281266663066?text=Halo%20Toko%20Rafania" target="_blank" class="btn-wa-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>WhatsApp Toko</span>
             </a>
         </nav>
     </header>
@@ -857,58 +564,53 @@
          HERO SECTION
          ========================================== -->
     <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
+        <div>
+            <div class="badge-luxury">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Pusat Belanja & Layanan Terlengkap
+                Pusat Perbelanjaan & Transaksi Terpercaya
             </div>
-            <h1 class="hero-title">Solusi Serba Ada untuk <span>Kebutuhan Harian & Transaksi</span> Anda</h1>
-            <p class="hero-subtitle">
-                Toko Rafania menyediakan Alat Tulis Kantor (ATK), Peralatan Listrik, Elektronik, Alat Olahraga, hingga Layanan Agen BRILink & Pulsa. Layanan ramah, cepat, dan terpercaya!
+            <h1 class="hero-title">Segala Kebutuhan Anda, <span>Satu Tempat Praktis.</span></h1>
+            <p class="hero-desc">
+                Layanan Agen BRILink resmi, ATK Lengkap, Peralatan Listrik, Elektronik, hingga Perlengkapan Olahraga di Simpang Tiga Andilan.
             </p>
-            <div class="hero-cta-group">
-                <a href="#pesan-cepat" class="btn-primary">
-                    Pesan via WhatsApp Cepat
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-                <a href="#lokasi" class="btn-secondary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    Lihat Lokasi Toko
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#pesan-cepat" class="btn-wa-main" style="padding: 0.85rem 1.8rem; font-size: 0.95rem; border-radius: 14px;">
+                    Order / Tanya Stok Cepat
                 </a>
             </div>
         </div>
 
-        <div class="hero-card-container">
-            <div class="hero-main-card">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--primary);">Layanan Unggulan Toko Rafania</h3>
-                
-                <div class="feature-pill">
-                    <div class="feature-icon-wrapper" style="background: rgba(0, 82, 156, 0.1); color: var(--bri-blue);">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <div class="hero-card">
+            <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--primary-espresso);">Layanan Unggulan Toko</h3>
+            <div class="quick-badge-list">
+                <!-- BRILink Icon dengan Teks Rp -->
+                <div class="badge-item">
+                    <div class="icon-box-small" style="background: rgba(0, 82, 156, 0.1); color: var(--bri-blue);">
+                        <span>Rp</span>
                     </div>
                     <div>
-                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary);">Agen BRILink Resmi</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);">Transfer bank, tarik tunai, bayar listrik & tagihan</p>
+                        <h4 style="font-size: 0.92rem; font-weight: 700;">Agen BRILink Resmi</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-sub);">Transfer, Tarik Tunai & Tagihan Instant</p>
                     </div>
                 </div>
 
-                <div class="feature-pill">
-                    <div class="feature-icon-wrapper" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-accent);">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <div class="badge-item">
+                    <div class="icon-box-small" style="background: rgba(217, 119, 6, 0.1); color: #B45309;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                     </div>
                     <div>
-                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary);">ATK & Sekolah Lengkap</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);">Perlengkapan kantor, sekolah & fotokopi/cetak</p>
+                        <h4 style="font-size: 0.92rem; font-weight: 700;">ATK & Peralatan Sekolah</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-sub);">Buku, Alat Tulis & Perlengkapan Kantor</p>
                     </div>
                 </div>
 
-                <div class="feature-pill">
-                    <div class="feature-icon-wrapper" style="background: rgba(234, 88, 12, 0.1); color: #EA580C;">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <div class="badge-item">
+                    <div class="icon-box-small" style="background: rgba(180, 83, 9, 0.1); color: #78350F;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                     </div>
                     <div>
-                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary);">Listrik & Elektronik</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);">Lampu, kabel, saklar & aksesoris elektronik</p>
+                        <h4 style="font-size: 0.92rem; font-weight: 700;">Alat Listrik & Elektronik</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-sub);">Lampu LED, Kabel & Aksesoris HP</p>
                     </div>
                 </div>
             </div>
@@ -916,421 +618,260 @@
     </section>
 
     <!-- ==========================================
-         SERVICES / PRODUCTS SECTION
+         CATALOG SECTION
          ========================================== -->
-    <section class="section" id="layanan">
+    <section class="section" id="katalog">
         <div class="section-header">
-            <span class="section-subtitle">Katalog Lengkap</span>
-            <h2 class="section-title">Produk & Layanan Terbaik Kami</h2>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">Segala kebutuhan Anda tersedia di satu tempat dengan harga terjangkau dan kualitas terjamin.</p>
+            <span class="section-tag">Katalog Layanan</span>
+            <h2 class="section-title">Produk & Layanan Kami</h2>
         </div>
 
-        <div class="services-grid">
-            <!-- BRILink Card with Refined Soft BRI Blue Theme -->
-            <div class="service-card card-brilink">
+        <div class="grid-catalog">
+            <!-- BRILink Card dengan Ikon Rp -->
+            <div class="card-item card-brilink-special">
                 <div>
-                    <span class="service-badge">Transaksi Keuangan</span>
-                    <div class="service-icon-box">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <div class="card-head">
+                        <div class="card-icon" style="background: rgba(255,255,255,0.2); color: #6EE7B7;">
+                            <span>Rp</span>
+                        </div>
+                        <span class="card-category" style="background: rgba(255,255,255,0.2); color: #6EE7B7;">Finansial</span>
                     </div>
                     <h3>Agen BRILink</h3>
-                    <p>Layanan perbankan cepat tanpa perlu antre di bank. Transaksi aman & instan.</p>
-                    <div class="service-tags">
-                        <span class="tag">Transfer Antar Bank</span>
-                        <span class="tag">Tarik Tunai</span>
-                        <span class="tag">Bayar PLN / BPJS</span>
-                        <span class="tag">TopUp E-Wallet</span>
+                    <p>Layanan perbankan cepat tanpa antre. Transaksi aman, instan & resmi.</p>
+                    <div class="tag-group">
+                        <span class="tag-pill">Transfer Bank</span>
+                        <span class="tag-pill">Tarik Tunai</span>
+                        <span class="tag-pill">Bayar PLN/BPJS</span>
+                        <span class="tag-pill">TopUp E-Wallet</span>
                     </div>
                 </div>
-                <div class="service-action">
-                    <button onclick="quickOrder('Agen BRILink')" class="btn-wa-card">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Tanya Transaksi BRILink
-                    </button>
-                </div>
+                <button onclick="quickOrder('Agen BRILink')" class="btn-card-action">
+                    <span>Transaksi BRILink</span>
+                </button>
             </div>
 
-            <!-- ATK Card -->
-            <div class="service-card">
+            <!-- ATK -->
+            <div class="card-item">
                 <div>
-                    <span class="service-badge" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-accent);">Sekolah & Kantor</span>
-                    <div class="service-icon-box" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-accent);">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <div class="card-head">
+                        <div class="card-icon" style="background: rgba(217, 119, 6, 0.12); color: #B45309;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                        <span class="card-category" style="background: rgba(217, 119, 6, 0.1); color: #B45309;">Sekolah & Kantor</span>
                     </div>
                     <h3>Alat Tulis Kantor (ATK)</h3>
-                    <p>Perlengkapan belajar dan kerja terlengkap dari berbagai merk ternama.</p>
-                    <div class="service-tags">
-                        <span class="tag">Buku Tulis & Gambar</span>
-                        <span class="tag">Pena / Pensil</span>
-                        <span class="tag">Kertas HVS A4/F4</span>
-                        <span class="tag">Stopmap & File</span>
+                    <p>Perlengkapan belajar dan kerja terlengkap dari berbagai merek ternama.</p>
+                    <div class="tag-group">
+                        <span class="tag-pill">Buku Tulis</span>
+                        <span class="tag-pill">Pena / Pensil</span>
+                        <span class="tag-pill">Kertas HVS</span>
+                        <span class="tag-pill">Map & File</span>
                     </div>
                 </div>
-                <div class="service-action">
-                    <button onclick="quickOrder('Alat Tulis Kantor (ATK)')" class="btn-wa-card">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Pesan ATK via WhatsApp
-                    </button>
-                </div>
+                <button onclick="quickOrder('Alat Tulis Kantor (ATK)')" class="btn-card-action">
+                    <span>Pesan ATK</span>
+                </button>
             </div>
 
-            <!-- Peralatan Listrik Card -->
-            <div class="service-card">
+            <!-- Listrik -->
+            <div class="card-item">
                 <div>
-                    <span class="service-badge" style="background: rgba(234, 88, 12, 0.1); color: #EA580C;">Kebutuhan Rumah</span>
-                    <div class="service-icon-box" style="background: rgba(234, 88, 12, 0.1); color: #EA580C;">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <div class="card-head">
+                        <div class="card-icon" style="background: rgba(180, 83, 9, 0.12); color: #78350F;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <span class="card-category" style="background: rgba(180, 83, 9, 0.1); color: #78350F;">Peralatan Rumah</span>
                     </div>
                     <h3>Peralatan Listrik</h3>
-                    <p>Perlengkapan kelistrikan rumah tangga standar tinggi yang aman & tahan lama.</p>
-                    <div class="service-tags">
-                        <span class="tag">Lampu LED Hemat Energi</span>
-                        <span class="tag">Kabel & Stopkontak</span>
-                        <span class="tag">Saklar & Fiting</span>
-                        <span class="tag">Isolasi & Fused Box</span>
+                    <p>Perlengkapan kelistrikan standar tinggi yang aman dan tahan lama.</p>
+                    <div class="tag-group">
+                        <span class="tag-pill">Lampu LED</span>
+                        <span class="tag-pill">Kabel & Stopkontak</span>
+                        <span class="tag-pill">Saklar</span>
+                        <span class="tag-pill">Fitting</span>
                     </div>
                 </div>
-                <div class="service-action">
-                    <button onclick="quickOrder('Peralatan Listrik')" class="btn-wa-card">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Tanya Alat Listrik
-                    </button>
-                </div>
+                <button onclick="quickOrder('Peralatan Listrik')" class="btn-card-action">
+                    <span>Tanya Alat Listrik</span>
+                </button>
             </div>
 
-            <!-- Pulsa & Paket Data -->
-            <div class="service-card">
+            <!-- Pulsa -->
+            <div class="card-item">
                 <div>
-                    <span class="service-badge" style="background: rgba(168, 85, 247, 0.1); color: #A855F7;">Digital & Server</span>
-                    <div class="service-icon-box" style="background: rgba(168, 85, 247, 0.1); color: #A855F7;">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <div class="card-head">
+                        <div class="card-icon" style="background: rgba(168, 85, 247, 0.1); color: #A855F7;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
+                        <span class="card-category" style="background: rgba(168, 85, 247, 0.1); color: #A855F7;">Digital</span>
                     </div>
                     <h3>Pulsa & Paket Data</h3>
-                    <p>Pengisian pulsa reguler, kuota internet semua operator, dan Token PLN 24/7.</p>
-                    <div class="service-tags">
-                        <span class="tag">Telkomsel</span>
-                        <span class="tag">Indosat</span>
-                        <span class="tag">XL / Axis</span>
-                        <span class="tag">Token PLN</span>
+                    <p>Pengisian pulsa reguler, paket data semua operator, dan Token PLN 24 Jam.</p>
+                    <div class="tag-group">
+                        <span class="tag-pill">Telkomsel</span>
+                        <span class="tag-pill">Indosat</span>
+                        <span class="tag-pill">XL / Axis</span>
+                        <span class="tag-pill">Token PLN</span>
                     </div>
                 </div>
-                <div class="service-action">
-                    <button onclick="quickOrder('Isi Pulsa / Paket Data')" class="btn-wa-card">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Isi Pulsa Cepat
-                    </button>
-                </div>
+                <button onclick="quickOrder('Isi Pulsa / Paket Data')" class="btn-card-action">
+                    <span>Isi Pulsa Cepat</span>
+                </button>
             </div>
 
-            <!-- Elektronik & Gadget -->
-            <div class="service-card">
+            <!-- Elektronik -->
+            <div class="card-item">
                 <div>
-                    <span class="service-badge" style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9;">Teknologi</span>
-                    <div class="service-icon-box" style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9;">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <div class="card-head">
+                        <div class="card-icon" style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <span class="card-category" style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9;">Gadget</span>
                     </div>
-                    <h3>Alat-Alat Elektronik</h3>
-                    <p>Aksesoris HP, audio, speaker portable, charger, dan alat elektronik praktis.</p>
-                    <div class="service-tags">
-                        <span class="tag">Charger & Kabel Data</span>
-                        <span class="tag">Headset / Earphone</span>
-                        <span class="tag">Kipas Angin Portable</span>
-                        <span class="tag">Speaker Bluetooth</span>
+                    <h3>Alat Elektronik</h3>
+                    <p>Aksesoris smartphone, audio portable, charger, dan alat elektronik harian.</p>
+                    <div class="tag-group">
+                        <span class="tag-pill">Charger HP</span>
+                        <span class="tag-pill">Headset</span>
+                        <span class="tag-pill">Speaker Bluetooth</span>
                     </div>
                 </div>
-                <div class="service-action">
-                    <button onclick="quickOrder('Peralatan Elektronik')" class="btn-wa-card">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Cek Stok Elektronik
-                    </button>
-                </div>
+                <button onclick="quickOrder('Peralatan Elektronik')" class="btn-card-action">
+                    <span>Cek Elektronik</span>
+                </button>
             </div>
 
-            <!-- Peralatan Olahraga & Lainnya -->
-            <div class="service-card">
+            <!-- Olahraga -->
+            <div class="card-item">
                 <div>
-                    <span class="service-badge" style="background: rgba(236, 72, 153, 0.1); color: #EC4899;">Hobi & Kebutuhan</span>
-                    <div class="service-icon-box" style="background: rgba(236, 72, 153, 0.1); color: #EC4899;">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    <div class="card-head">
+                        <div class="card-icon" style="background: rgba(236, 72, 153, 0.1); color: #EC4899;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                        </div>
+                        <span class="card-category" style="background: rgba(236, 72, 153, 0.1); color: #EC4899;">Hobi</span>
                     </div>
-                    <h3>Peralatan Olahraga & Lainnya</h3>
-                    <p>Perlengkapan olahraga lokal, raket, bola, serta perlengkapan harian keluarga.</p>
-                    <div class="service-tags">
-                        <span class="tag">Bola Voli & Futsal</span>
-                        <span class="tag">Raket & Kok Badminton</span>
-                        <span class="tag">Pompa Bola</span>
-                        <span class="tag">Kebutuhan Serba Ada</span>
+                    <h3>Peralatan Olahraga</h3>
+                    <p>Perlengkapan olahraga, raket, bola, dan kebutuhan harian keluarga lainnya.</p>
+                    <div class="tag-group">
+                        <span class="tag-pill">Bola Voli/Futsal</span>
+                        <span class="tag-pill">Raket Badminton</span>
+                        <span class="tag-pill">Pompa Bola</span>
                     </div>
                 </div>
-                <div class="service-action">
-                    <button onclick="quickOrder('Peralatan Olahraga & Lainnya')" class="btn-wa-card">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Tanya Alat Olahraga
-                    </button>
-                </div>
+                <button onclick="quickOrder('Peralatan Olahraga')" class="btn-card-action">
+                    <span>Tanya Alat Olahraga</span>
+                </button>
             </div>
         </div>
     </section>
 
     <!-- ==========================================
-         INTERACTIVE WA ORDER GENERATOR
+         ORDER GENERATOR
          ========================================== -->
-    <section class="section" id="pesan-cepat" style="padding-top: 0;">
-        <div class="order-widget-section">
-            <div class="section-header" style="margin-bottom: 2rem;">
-                <span class="section-subtitle">Interaksi Langsung</span>
-                <h2 class="section-title">Kirim Pesan WhatsApp Otomatis</h2>
-                <p style="color: var(--text-muted);">Pilih jenis kebutuhan Anda, tuliskan rinciannya, dan sistem akan membuat format pesan resmi ke WA Toko Rafania.</p>
+    <section class="section" id="pesan-cepat">
+        <div class="order-container">
+            <div style="text-align: center; margin-bottom: 1.8rem;">
+                <span class="section-tag">Interaksi Langsung</span>
+                <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--primary-espresso);">Pesan Otomatis via WhatsApp</h2>
             </div>
 
-            <div class="widget-box">
-                <form id="waForm" onsubmit="sendToWhatsApp(event)">
-                    <div class="form-group">
-                        <label for="customerName">Nama Lengkap Anda</label>
-                        <input type="text" id="customerName" class="form-control" placeholder="Contoh: Rahmad" required>
-                    </div>
+            <form onsubmit="sendToWhatsApp(event)">
+                <label style="font-weight: 700; font-size: 0.88rem;">Nama Anda</label>
+                <input type="text" id="customerName" class="form-control" placeholder="Tuliskan nama Anda" required>
 
-                    <div class="form-group">
-                        <label for="categorySelect">Kategori Layanan / Barang</label>
-                        <select id="categorySelect" class="form-control" required>
-                            <option value="">-- Pilih Kategori --</option>
-                            <option value="Agen BRILink (Transfer/Tarik)">Agen BRILink (Transfer / Tarik Tunai / Bayar Tagihan)</option>
-                            <option value="Alat Tulis Kantor (ATK)">Alat Tulis Kantor (ATK) & Sekolah</option>
-                            <option value="Peralatan Listrik">Peralatan Listrik Rumah</option>
-                            <option value="Isi Pulsa / Paket Data / PLN">Isi Pulsa / Paket Data / Token PLN</option>
-                            <option value="Peralatan Elektronik">Peralatan Elektronik & Aksesoris HP</option>
-                            <option value="Peralatan Olahraga">Peralatan Olahraga</option>
-                            <option value="Tanya Stok / Kebutuhan Lain">Lain-lain / Tanya Stok General</option>
-                        </select>
-                    </div>
+                <label style="font-weight: 700; font-size: 0.88rem;">Pilih Kategori</label>
+                <select id="categorySelect" class="form-control" required>
+                    <option value="">-- Pilih Kategori Produk/Jasa --</option>
+                    <option value="Agen BRILink">Agen BRILink (Transfer/Tarik/Tagihan)</option>
+                    <option value="Alat Tulis Kantor (ATK)">Alat Tulis Kantor (ATK)</option>
+                    <option value="Peralatan Listrik">Peralatan Listrik</option>
+                    <option value="Isi Pulsa / Paket Data">Isi Pulsa / Paket Data / PLN</option>
+                    <option value="Peralatan Elektronik">Peralatan Elektronik</option>
+                    <option value="Peralatan Olahraga">Peralatan Olahraga</option>
+                </select>
 
-                    <div class="form-group">
-                        <label for="itemDetail">Rincian Barang / Keperluan Transaksi</label>
-                        <textarea id="itemDetail" class="form-control" rows="3" placeholder="Contoh: Beli Buku Tulis SIDU 1 pack, Pena Snowman 3 pcs, Lampu LED 10 watt" required></textarea>
-                    </div>
+                <label style="font-weight: 700; font-size: 0.88rem;">Detail Keperluan</label>
+                <textarea id="itemDetail" class="form-control" rows="3" placeholder="Contoh: Beli Lampu LED 10W 2 pcs, Buku Tulis 1 pack" required></textarea>
 
-                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; background: var(--wa-green); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        Kirim Pesan via WhatsApp
-                    </button>
-                </form>
-            </div>
+                <button type="submit" class="btn-wa-main" style="width: 100%; justify-content: center; padding: 0.95rem; font-size: 1rem; border-radius: var(--radius-md); border: none; cursor: pointer;">
+                    Kirim Ke WhatsApp Toko
+                </button>
+            </form>
         </div>
     </section>
 
     <!-- ==========================================
-         SEKSI KEUNGGULAN TOKO
-         ========================================== -->
-    <section class="section" id="keunggulan">
-        <div class="section-header">
-            <span class="section-subtitle">Mengapa Memilih Kami?</span>
-            <h2 class="section-title">Keunggulan Toko Rafania</h2>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">Kami mengutamakan kualitas, kenyamanan, dan kecepatan untuk setiap pelanggan.</p>
-        </div>
-
-        <div class="advantages-grid">
-            <div class="advantage-item">
-                <div class="advantage-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary);">Produk Terlengkap</h3>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Mulai dari kebutuhan sekolah, rumah tangga, barang elektronik hingga transaksi finansial dalam satu toko.</p>
-            </div>
-
-            <div class="advantage-item">
-                <div class="advantage-icon" style="background: rgba(0, 82, 156, 0.1); color: var(--bri-blue);">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary);">Transaksi Aman & Cepat</h3>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Layanan BRILink & Pulsa terproses secara realtime dengan bukti transaksi resmi dan transparan.</p>
-            </div>
-
-            <div class="advantage-item">
-                <div class="advantage-icon" style="background: rgba(234, 88, 12, 0.1); color: #EA580C;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary);">Layanan Ramah</h3>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Sikap santun dan responsive menyambut setiap pelanggan, baik yang datang langsung maupun via online.</p>
-            </div>
-
-            <div class="advantage-item">
-                <div class="advantage-icon" style="background: rgba(168, 85, 247, 0.1); color: #A855F7;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary);">Lokasi Sangat Strategis</h3>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Berada persis di kawasan Pasar Simpang Tiga Andilan, sangat gampang diakses dari seluruh penjuru Duo Koto.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================
-         LOCATION & STRATEGIC INFO
+         LOCATION
          ========================================== -->
     <section class="section" id="lokasi">
-        <div class="location-section">
-            <div class="location-card">
-                <span class="section-subtitle">Lokasi & Kontak</span>
-                <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--primary);">Kunjungi Toko Rafania</h2>
+        <div class="location-grid">
+            <div class="info-card">
+                <span class="section-tag">Lokasi Strategis</span>
+                <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1.2rem;">Kunjungi Toko Rafania</h2>
                 
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </div>
-                    <div>
-                        <h4 style="font-weight: 700; color: var(--primary);">Alamat Toko</h4>
-                        <p style="color: var(--text-muted); font-size: 0.95rem;">
-                            Dekat Pasar Simpang Tiga Andilan,<br>
-                            Kecamatan Duo Koto, Kabupaten Pasaman,<br>
-                            Sumatera Barat.
-                        </p>
-                    </div>
-                </div>
+                <p style="color: var(--text-sub); margin-bottom: 1rem; font-size: 0.95rem;">
+                    <strong>Alamat:</strong><br>
+                    Dekat Pasar Simpang Tiga Andilan, Kecamatan Duo Koto, Kabupaten Pasaman, Sumatera Barat.
+                </p>
 
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    </div>
-                    <div>
-                        <h4 style="font-weight: 700; color: var(--primary);">Jam Operasional</h4>
-                        <p style="color: var(--text-muted); font-size: 0.95rem;">
-                            Buka Setiap Hari: 07.30 - 21.30 WIB<br>
-                            <span style="color: var(--bri-blue); font-weight: 600;">Layanan BRILink & Pulsa Siap Melayani!</span>
-                        </p>
-                    </div>
-                </div>
+                <p style="color: var(--text-sub); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                    <strong>Jam Operasional:</strong><br>
+                    Buka Setiap Hari: 07.30 - 21.30 WIB
+                </p>
 
-                <div class="info-item">
-                    <div class="info-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </div>
-                    <div>
-                        <h4 style="font-weight: 700; color: var(--primary);">Kontak WhatsApp Resmi</h4>
-                        <p style="color: var(--text-muted); font-size: 0.95rem;">
-                            0812-6666-3066
-                        </p>
-                    </div>
-                </div>
+                <a href="https://www.google.com/maps/place/Toko+Rafania/@0.354159,99.9385782,20.38z/data=!4m14!1m7!3m6!1s0x302af5c9380990f1:0xd04c497689cb408a!2sSimpang+Tiga+Andilan!8m2!3d0.3546255!4d99.9394404!16s%2Fg%2F11c1qsbclp!3m5!1s0x302af5c922faecc9:0x9a07d89963affb71!8m2!3d0.3542214!4d99.9386918!16s%2Fg%2F11gfmhjgtn?entry=ttu&g_ep=EgoyMDI2MDgwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-wa-main" style="background: linear-gradient(135deg, #B45309, #78350F); box-shadow: 0 8px 20px rgba(180, 83, 9, 0.3);">
+                    Buka Google Maps Presisi
+                </a>
             </div>
 
-            <div class="map-wrapper">
-                <div class="map-placeholder">
-                    <div style="width: 70px; height: 70px; background: rgba(37, 99, 235, 0.1); color: var(--primary-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </div>
-                    <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">Toko Rafania (Google Maps)</h3>
-                    <p style="color: var(--text-muted); max-width: 350px; margin: 0 auto 1.5rem; font-size: 0.9rem;">
-                        Simpang Tiga Andilan, Kec. Duo Koto, Kabupaten Pasaman, Sumatera Barat.
-                    </p>
-                    <a href="https://www.google.com/maps/place/Toko+Rafania/@0.354159,99.9385782,20.38z/data=!4m14!1m7!3m6!1s0x302af5c9380990f1:0xd04c497689cb408a!2sSimpang+Tiga+Andilan!8m2!3d0.3546255!4d99.9394404!16s%2Fg%2F11c1qsbclp!3m5!1s0x302af5c922faecc9:0x9a07d89963affb71!8m2!3d0.3542214!4d99.9386918!16s%2Fg%2F11gfmhjgtn?entry=ttu&g_ep=EgoyMDI2MDgwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.9rem;">
-                        Petunjuk Arah Google Maps
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                    </a>
+            <div class="map-card">
+                <div style="width: 60px; height: 60px; background: rgba(217, 119, 6, 0.12); color: #B45309; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
+                <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.4rem;">Pasar Simpang Tiga Andilan</h3>
+                <p style="color: var(--text-sub); font-size: 0.88rem;">Kec. Duo Koto, Pasaman, Sumatera Barat</p>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================
-         FOOTER
-         ========================================== -->
+    <!-- FOOTER -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <div class="brand-logo" style="color: white;">
-                    <div class="brand-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    </div>
-                    <span style="-webkit-text-fill-color: initial; background: none; color: white;">TOKO RAFANIA</span>
-                </div>
-                <p>
-                    Pusat perbelanjaan barang kebutuhan harian, ATK, Listrik, Elektronik, Olahraga, dan Agen BRILink terpercaya di Simpang Tiga Andilan, Duo Koto, Pasaman.
-                </p>
-            </div>
-
-            <div>
-                <h4 style="font-weight: 700; margin-bottom: 1.2rem; font-size: 1rem;">Kategori Produk</h4>
-                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; color: #94A3B8;">
-                    <li>Agen BRILink Pasaman</li>
-                    <li>Alat Tulis Kantor & Sekolah</li>
-                    <li>Peralatan Listrik & Lampu</li>
-                    <li>Pulsa & Paket Data All Op</li>
-                    <li>Perlengkapan Olahraga</li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 style="font-weight: 700; margin-bottom: 1.2rem; font-size: 1rem;">Kontak Cepat</h4>
-                <p style="font-size: 0.9rem; color: #94A3B8; margin-bottom: 1rem;">Klik tombol untuk menghubungi kami via WhatsApp:</p>
-                <a href="https://wa.me/6281266663066?text=Halo%20Toko%20Rafania" target="_blank" class="btn-header-wa" style="display: inline-flex;">
-                    <span>+62 812-6666-3066</span>
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div>&copy; 2026 Toko Rafania. All rights reserved. Simpang Tiga Andilan, Duo Koto, Pasaman.</div>
-            <div>Didukung oleh Layanan Pelanggan Prima</div>
+        <div class="footer-wrap">
+            <div style="font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px;">TOKO RAFANIA</div>
+            <div style="font-size: 0.85rem; color: #D1D5DB;">&copy; 2026 Toko Rafania Pasaman. All Rights Reserved.</div>
         </div>
     </footer>
 
-    <!-- ==========================================
-         FLOATING WHATSAPP BUTTON
-         ========================================== -->
-    <a href="https://wa.me/6281266663066?text=Halo%20Toko%20Rafania,%20saya%20ingin%20bertanya" target="_blank" class="floating-wa" title="Chat WhatsApp Toko Rafania">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <!-- FLOATING WA -->
+    <a href="https://wa.me/6281266663066?text=Halo%20Toko%20Rafania" target="_blank" class="floating-wa" title="Chat WhatsApp Toko Rafania">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     </a>
 
-    <!-- ==========================================
-         INTERNAL JAVASCRIPT LOGIC
-         ========================================== -->
+    <!-- SCRIPT -->
     <script>
         const STORE_WA_NUMBER = "6281266663066";
 
         function sendToWhatsApp(event) {
             event.preventDefault();
-            
             const name = document.getElementById('customerName').value.trim();
             const category = document.getElementById('categorySelect').value;
             const detail = document.getElementById('itemDetail').value.trim();
 
-            if(!name || !category || !detail) {
-                alert("Mohon lengkapi semua kolom form pesan.");
-                return;
-            }
-
-            const textMsg = `Halo Toko Rafania 👋%0A` +
-                            `Saya *${encodeURIComponent(name)}*%0A` +
-                            `Ingin pesan/bertanya mengenai *${encodeURIComponent(category)}*:%0A%0A` +
-                            `*Rincian Keperluan:*%0A${encodeURIComponent(detail)}%0A%0A` +
-                            `Mohon informasinya. Terima kasih!`;
-
-            const waUrl = `https://wa.me/${STORE_WA_NUMBER}?text=${textMsg}`;
-            window.open(waUrl, '_blank');
+            const textMsg = `Halo Toko Rafania 👋%0A Saya *${encodeURIComponent(name)}*%0A Ingin pesan/bertanya *${encodeURIComponent(category)}*:%0A%0A *Detail Keperluan:*%0A${encodeURIComponent(detail)}`;
+            window.open(`https://wa.me/${STORE_WA_NUMBER}?text=${textMsg}`, '_blank');
         }
 
         function quickOrder(serviceName) {
             const categorySelect = document.getElementById('categorySelect');
-            const targetSection = document.getElementById('pesan-cepat');
-            
             for(let i = 0; i < categorySelect.options.length; i++) {
                 if(categorySelect.options[i].value.includes(serviceName) || serviceName.includes(categorySelect.options[i].value)) {
                     categorySelect.selectedIndex = i;
                     break;
                 }
             }
-
-            targetSection.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('pesan-cepat').scrollIntoView({ behavior: 'smooth' });
             document.getElementById('customerName').focus();
         }
-
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
-        });
     </script>
 </body>
 </html>
