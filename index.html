@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Mencegah Browser Memaksa Pembalikan Warna (Force Dark Mode Disabled) -->
     <meta name="color-scheme" content="light dark">
     <meta name="supported-color-schemes" content="light dark">
-    <title>Toko Rafania - Executive Retail & BRILink Pasaman</title>
+    <title>Toko Rafania - Executive Retail & BRILink Pasaman (www.rafania.biz.id)</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,7 +144,7 @@
             box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35);
         }
 
-        .brand-logo span {
+        .brand-logo .brand-title {
             background: var(--logo-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -157,7 +156,6 @@
             gap: 1rem;
         }
 
-        /* TOMBOL TOGGLE DARK MODE */
         .theme-toggle-btn {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
@@ -542,7 +540,7 @@
         }
 
         /* ==========================================
-           6. FOOTER & FLOATING WA
+           6. FOOTER & DOMAIN BADGE (TANPA UNDERLINE)
            ========================================== */
         footer {
             background: #0A0503;
@@ -561,6 +559,38 @@
             flex-wrap: wrap;
             gap: 1.5rem;
             padding-bottom: 2rem;
+        }
+
+        .domain-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(217, 119, 6, 0.12);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            border-radius: 50px;
+            color: var(--bronze-gold);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            text-decoration: none !important;
+        }
+
+        .domain-badge:hover {
+            background: rgba(217, 119, 6, 0.25);
+            border-color: var(--bronze-gold);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.25);
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #22C55E;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22C55E;
         }
 
         .floating-wa {
@@ -601,7 +631,10 @@
                 <div class="brand-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 </div>
-                <span>TOKO RAFANIA</span>
+                <div style="display: flex; flex-direction: column; line-height: 1.1;">
+                    <span class="brand-title">TOKO RAFANIA</span>
+                    <span style="font-size: 0.68rem; font-weight: 700; color: var(--bronze-gold); letter-spacing: 0.5px; opacity: 0.9;">www.rafania.biz.id</span>
+                </div>
             </a>
 
             <ul class="nav-links">
@@ -611,7 +644,6 @@
             </ul>
 
             <div class="nav-right-group">
-                <!-- Tombol Mode Gelap/Terang Manual -->
                 <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Mode Tampilan">
                     <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 </button>
@@ -883,10 +915,16 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- FOOTER WITH DOMAIN BADGE -->
     <footer>
         <div class="footer-wrap">
-            <div style="font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px;">TOKO RAFANIA</div>
+            <div>
+                <div style="font-weight: 800; font-size: 1.15rem; letter-spacing: -0.5px; margin-bottom: 8px;">TOKO RAFANIA</div>
+                <a href="https://www.rafania.biz.id" target="_blank" class="domain-badge">
+                    <span class="online-dot"></span>
+                    <span>www.rafania.biz.id</span>
+                </a>
+            </div>
             <div style="font-size: 0.85rem; color: #D1D5DB;">&copy; 2026 Toko Rafania Pasaman. All Rights Reserved.</div>
         </div>
     </footer>
@@ -900,7 +938,6 @@
     <script>
         const STORE_WA_NUMBER = "6281266663066";
 
-        // Deteksi Pengaturan Sistem HP Pengunjung
         const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
         
         function applyTheme(theme) {
@@ -913,19 +950,16 @@
             }
         }
 
-        // Inisialisasi awal saat halaman dimuat
         if (systemPrefersDark.matches) {
             applyTheme('dark');
         } else {
             applyTheme('light');
         }
 
-        // Respon Otomatis jika pengguna mengganti mode di HP
         systemPrefersDark.addEventListener('change', (e) => {
             applyTheme(e.matches ? 'dark' : 'light');
         });
 
-        // Toggle Manual via Tombol Navbar
         function toggleTheme() {
             const currentTheme = document.documentElement.getAttribute('data-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
